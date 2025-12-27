@@ -1,0 +1,41 @@
+<Window
+    x:Class="YtDownloader.WinUI.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ui="using:Microsoft.UI.Xaml.Controls"
+    xmlns:local="using:YtDownloader.WinUI"
+    mc:Ignorable="d">
+    <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+        <ui:ScrollViewer Padding="32" VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="16" MaxWidth="640">
+                <TextBlock Text="YouTube Downloader" Style="{StaticResource HeaderTextBlockStyle}" />
+                <TextBlock Text="Füge einen YouTube-Link ein, wähle einen Ausgabeordner und lade das Video herunter." TextWrapping="Wrap"/>
+
+                <StackPanel Spacing="8">
+                    <TextBlock Text="YouTube-Link" />
+                    <TextBox PlaceholderText="https://www.youtube.com/watch?v=..."
+                             Text="{Binding YoutubeUrl, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                </StackPanel>
+
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Ausgabeordner" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBox Width="420" IsReadOnly="True" Text="{Binding OutputFolder, Mode=TwoWay}"/>
+                        <Button Content="Ordner wählen" Command="{Binding BrowseFolderCommand}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <Button Content="Video herunterladen"
+                        Command="{Binding DownloadCommand}"
+                        IsEnabled="{Binding IsDownloadEnabled}" />
+
+                <StackPanel Spacing="6">
+                    <ProgressBar Minimum="0" Maximum="100" Value="{Binding Progress}" ShowPaused="False" ShowError="False"/>
+                    <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap" />
+                </StackPanel>
+            </StackPanel>
+        </ui:ScrollViewer>
+    </Grid>
+</Window>

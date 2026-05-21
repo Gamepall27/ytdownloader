@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YT Downloader</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="noise"></div>
+    <main class="app-shell">
+      <section class="hero panel">
+        <div>
+          <p class="eyebrow">Electron Desktop</p>
+          <h1>YT Downloader</h1>
+          <p class="hero-copy">
+            Link einfuegen, Format und Qualitaet waehlen, Download verfolgen und die Datei direkt im Explorer anzeigen.
+          </p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <span>Formate</span>
+            <strong>Video + Audio</strong>
+          </div>
+          <div class="stat-card">
+            <span>Historie</span>
+            <strong>Lokal gespeichert</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <section class="panel workspace">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">Quelle</p>
+              <h2>Download konfigurieren</h2>
+            </div>
+            <button id="analyzeButton" class="button accent" type="button">Video laden</button>
+          </div>
+
+          <label class="field">
+            <span>YouTube-Link</span>
+            <input id="urlInput" type="url" placeholder="https://www.youtube.com/watch?v=..." />
+          </label>
+
+          <div class="info-card hidden" id="videoInfoCard">
+            <img id="thumbnail" alt="Thumbnail" class="thumbnail" />
+            <div class="info-copy">
+              <h3 id="videoTitle">Noch kein Video geladen</h3>
+              <p id="videoMeta" class="muted"></p>
+              <p id="videoSourceFormats" class="microcopy"></p>
+            </div>
+          </div>
+
+          <div class="two-column">
+            <fieldset class="toggle-group">
+              <legend>Downloadtyp</legend>
+              <label>
+                <input type="radio" name="mediaType" value="video" checked />
+                <span>Video</span>
+              </label>
+              <label>
+                <input type="radio" name="mediaType" value="audio" />
+                <span>Audio</span>
+              </label>
+            </fieldset>
+
+            <label class="field">
+              <span>Speicherort</span>
+              <div class="input-row">
+                <input id="directoryInput" type="text" readonly />
+                <button id="browseButton" class="button ghost" type="button">Ordner waehlen</button>
+              </div>
+            </label>
+          </div>
+
+          <div class="two-column">
+            <label class="field">
+              <span>Format</span>
+              <select id="formatSelect"></select>
+            </label>
+
+            <label class="field">
+              <span>Qualitaet</span>
+              <select id="qualitySelect"></select>
+            </label>
+          </div>
+
+          <div class="action-bar">
+            <button id="downloadButton" class="button accent wide" type="button" disabled>Download starten</button>
+            <button id="revealButton" class="button ghost" type="button" disabled>Im Explorer anzeigen</button>
+          </div>
+
+          <section class="status-panel">
+            <div class="status-line">
+              <div>
+                <p class="section-kicker">Status</p>
+                <h3 id="statusHeadline">Bereit</h3>
+              </div>
+              <p id="statusDetails" class="muted">Noch kein Download aktiv.</p>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div id="progressFill" class="progress-fill"></div>
+            </div>
+            <div class="progress-meta">
+              <span id="progressPercent">0%</span>
+              <span id="progressExtra">Warte auf Eingabe</span>
+            </div>
+          </section>
+        </section>
+
+        <aside class="panel history-panel">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">Verlauf</p>
+              <h2>Zuletzt heruntergeladen</h2>
+            </div>
+          </div>
+          <div id="historyList" class="history-list empty-state">
+            Noch keine Historie vorhanden.
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>
